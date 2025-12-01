@@ -37,11 +37,21 @@ func TestCreateDial(t *testing.T) {
 }
 
 func TestDay1Part1Sample(t *testing.T) {
-	result := Day1Part1("../inputs/day01-sample.txt")
-	assert.Equal(t, 3, result)
+	visits, _ := Day1("../inputs/day01-sample.txt")
+	assert.Equal(t, 3, visits)
 }
 
 func TestDay1Part1(t *testing.T) {
-	result := Day1Part1("../inputs/day01.txt")
-	assert.Equal(t, 989, result)
+	visits, _ := Day1("../inputs/day01.txt")
+	assert.Equal(t, 989, visits)
+}
+
+func TestDay1Part2Sample(t *testing.T) {
+	_, passes := Day1("../inputs/day01-sample.txt")
+	assert.Equal(t, 6, passes)
+}
+
+func TestDay1Part2(t *testing.T) {
+	_, passes := Day1("../inputs/day01.txt")
+	assert.Equal(t, 5941, passes)
 }

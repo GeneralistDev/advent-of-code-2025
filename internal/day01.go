@@ -13,12 +13,17 @@ type Operation struct {
 type Position struct {
 	position int
 	visits   int
+	passes   int
 	next     *Position
 	previous *Position
 }
 
 func (p *Position) Visit() {
 	p.visits++
+}
+
+func (p *Position) Pass() {
+	p.passes++
 }
 
 func (p *Position) Perform(op Operation) *Position {
@@ -31,6 +36,7 @@ func (p *Position) Perform(op Operation) *Position {
 		} else {
 			current = current.previous
 		}
+		current.Pass()
 		turnsRemaining--
 	}
 	current.Visit()
@@ -65,7 +71,7 @@ func lineParser(line string) Operation {
 	}
 }
 
-func Day1Part1(filePath string) int {
+func Day1(filePath string) (int, int) {
 	channel := make(chan Operation)
 
 	go readAdventInputToChannel[Operation](channel, filePath, lineParser)
@@ -79,5 +85,6 @@ func Day1Part1(filePath string) int {
 	}
 
 	fmt.Println("Number of times 0 was visited: ", dial[0].visits)
-	return dial[0].visits
+	fmt.Println("Number of times 0 passed through the dial: ", dial[0].passes)
+	return dial[0].visits, dial[0].passes
 }
